@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 运行产物（示例输出在 examples/，这里忽略临时跑出来的）
+out/
+out-live/
+*.db
+*.sqlite3
+
+.idea/
+.vscode/
+.DS_Store

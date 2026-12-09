@@ -1,0 +1,5 @@
+start_s,duration_s,kind,station,reason
+352.5,40.0,fault,3,工位3 停线（随机故障）
+532.0,40.0,fault,2,工位2 停线（随机故障）
+936.0,40.0,fault,3,工位3 停线（随机故障）
+1200.0,20.0,starve,,上道工序来料中断
