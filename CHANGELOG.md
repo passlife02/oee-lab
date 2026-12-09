@@ -13,7 +13,8 @@
   换型默认算计划内损失，可通过一行改动切换口径。
 - `oee/report.py`：Markdown（三要素表 / 时间去向 / 帕累托 / 事件流水）、CSV、JSON。
 - `oee/cli.py`：`simulate` / `live` / `registers` 三个子命令。
-- 31 条单元测试：时间对账、产量反推、状态机闸门、手算 OEE、PDU 位序与异常码、真 socket 往返。
+- 36 条单元测试：时间对账、产量反推、状态机闸门、手算 OEE、PDU 位序与异常码、真 socket 往返、
+  报表可被 GBK 编码（修掉 U+2212 导致中文 Windows 控制台崩溃的问题）。
 
 ### 已知限制
 

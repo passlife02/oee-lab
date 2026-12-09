@@ -71,7 +71,7 @@ def render_markdown(result: ShiftResult, title: str = "产线 OEE 班次报告")
     if len(result.events) > 20:
         add(f"| … | | | | 另有 {len(result.events) - 20} 条 |")
     add("")
-    add("> 口径说明：计划生产时间 = 班次时长 − 计划停机 − 换型；运行时间 = 计划生产时间 − 故障 − 待料。")
+    add("> 口径说明：计划生产时间 = 班次时长 - 计划停机 - 换型；运行时间 = 计划生产时间 - 故障 - 待料。")
     add("> 换型算计划内损失，不计入可用率分母——如果公司口径把换型算损失，改 `compute_shift` 一行即可。")
     add("")
     return "\n".join(lines)

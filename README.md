@@ -3,7 +3,7 @@
 **从 Modbus 信号到班次 OEE 报表：产线的可用率、性能、良率，以及“时间到底去哪了”。**
 
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
-[![Tests](https://img.shields.io/badge/tests-31%20passed-brightgreen)](#测试与踩过的坑)
+[![Tests](https://img.shields.io/badge/tests-36%20passed-brightgreen)](#测试与踩过的坑)
 [![Deps](https://img.shields.io/badge/dependencies-0-lightgrey)](#为什么零第三方依赖)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
@@ -112,13 +112,14 @@ python -m oee.cli registers
 
 ```bash
 python -m unittest discover -s tests -q
-# Ran 31 tests in 2.8s
+# Ran 36 tests in 2.8s
 # OK
 ```
 
-31 条用例分三组：`test_line.py`（时间对账、产量反推、状态机闸门、可复现）、
+36 条用例分四组：`test_line.py`（时间对账、产量反推、状态机闸门、可复现）、
 `test_engine.py`（**手算一组数跟程序对**、空班次不除零、分档边界）、
-`test_modbus.py`（PDU 编解码、位序、四种异常码、异常后连接不被打死）。
+`test_modbus.py`（PDU 编解码、位序、四种异常码、异常后连接不被打死）、
+`test_report.py`（**报表能被 GBK 编码**、四段结构齐全、CSV/JSON 真写出）。
 
 三个真实踩过的坑，都留在代码注释里：
 
@@ -129,6 +130,10 @@ python -m unittest discover -s tests -q
    `[1,0,1,1,0,0,0,1,1,0]` 这种不对称序列，写反了立刻红。
 3. **异常码不能打死连接**：现场最烦“读错一次整条链路要重连”。用例 `test_server_keeps_responding_after_exception`
    先制造 0x02 异常，再验证同一个连接还能正常读数。
+4. **一个数学减号能把整个命令干掉**：口径说明原来写的是 `−`（U+2212），在中文 Windows 的 cp936 控制台下
+   `python -m oee.cli simulate` 直接 `UnicodeEncodeError` 崩在 `print(md)`，连文件都没写出来——
+   代码算得再对，屏幕上出不来等于零。现在 `test_report.py` 里有一条 `render_markdown(...).encode("gbk")`，
+   把这类字符永久挡在门外。**中文环境要单独测一遍**，别只测“逻辑对不对”。
 
 ## 为什么零第三方依赖
 
@@ -145,7 +150,7 @@ oee/
   engine.py     OEE 计算与损失分类（口径都在这里）
   report.py     Markdown / CSV / JSON 输出
   cli.py        simulate / live / registers
-tests/          31 条用例
+tests/          36 条用例
 examples/       一次 30 分钟实采的报告、事件流水与 JSON
 docs/           demo 输出与实现说明
 ```
